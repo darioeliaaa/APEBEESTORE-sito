@@ -31,7 +31,8 @@ function trova(catalogo: Prodotto[], domanda: string) {
   const tutta = parole.join("");
   const risultati: { p: Prodotto; punti: number; i: number }[] = [];
   catalogo.forEach((p, i) => {
-    const testo = pulito(`${p.codice} ${p.nome} ${p.linea} ${p.categoria}`);
+    // chi cerca "trottole" trova i Beyblade (la parola sul sito non c'è più)
+    const testo = pulito(`${p.codice} ${p.nome} ${p.linea} ${p.categoria}${p.categoria === "Beyblade" ? " trottola trottole" : ""}`);
     const attaccato = testo.replace(/ /g, "");
     // ogni parola deve esserci; "bx56" trova anche "BX-56"
     if (!parole.every((w) => testo.includes(w) || attaccato.includes(w))) return;

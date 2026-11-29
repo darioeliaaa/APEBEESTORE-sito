@@ -150,7 +150,7 @@ const stati: Record<string, Stato> = {
 };
 
 // nomi delle categorie come si leggono sul sito
-const nomiCategorie: Record<string, string> = { beyblade: "Trottole" };
+const nomiCategorie: Record<string, string> = { beyblade: "Beyblade" };
 
 const maiuscola = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 

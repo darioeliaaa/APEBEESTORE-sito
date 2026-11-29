@@ -148,7 +148,7 @@ function CondizioniIt() {
           </ul>
           <p>
             Sei responsabile della diminuzione di valore del prodotto dovuta a un uso diverso da quello necessario per
-            verificarne natura e caratteristiche (per esempio una trottola usata in battaglia).
+            verificarne natura e caratteristiche (per esempio un Beyblade usato in battaglia).
           </p>
 
           <h2>9. Garanzia legale</h2>
@@ -320,7 +320,7 @@ function CondizioniEn() {
           </ul>
           <p>
             You are responsible for any loss in value caused by handling the product beyond what is needed to check its
-            nature and features (for example a top used in battle).
+            nature and features (for example a Beyblade used in battle).
           </p>
 
           <h2>9. Legal guarantee</h2>

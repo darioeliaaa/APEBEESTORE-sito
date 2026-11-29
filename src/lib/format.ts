@@ -16,3 +16,9 @@ export function giorno(iso?: string, lang: Lingua = "it"): string {
   const [, m, g] = iso.split("-");
   return `${g}/${m}`;
 }
+
+// "2026-12-26" -> "26/12/2026" (uguale in tutte e due le lingue)
+export function dataCompleta(iso: string): string {
+  const [a, m, g] = iso.split("-");
+  return `${g}/${m}/${a}`;
+}

@@ -3,7 +3,7 @@
 export type Stato = "ordinazione" | "preordine" | "riscatto" | "soldout";
 
 // linea = il mondo del prodotto (Beyblade X, poi Pokémon, One Piece...)
-// categoria = il tipo dentro la linea (Trottole, Arene, Accessori...)
+// categoria = il tipo dentro la linea (Beyblade, Arene, Accessori...)
 // Nel foglio CATALOGO saranno due colonne: il sito crea da solo linee e categorie nuove.
 export type Prodotto = {
   codice: string;
@@ -22,8 +22,8 @@ export type Prodotto = {
 
 
 export const preordini: Prodotto[] = [
-  { codice: "BX-54", nome: "Sieg Superion 0-70LP", linea: "Beyblade X", categoria: "Trottole", prezzo: 35, stato: "preordine", uscita: "2026-12-12" },
-  { codice: "CX-20", nome: "Customize Set C", linea: "Beyblade X", categoria: "Trottole", prezzo: 100, stato: "preordine", uscita: "2026-12-12" },
+  { codice: "BX-54", nome: "Sieg Superion 0-70LP", linea: "Beyblade X", categoria: "Beyblade", prezzo: 35, stato: "preordine", uscita: "2026-12-12" },
+  { codice: "CX-20", nome: "Customize Set C", linea: "Beyblade X", categoria: "Beyblade", prezzo: 100, stato: "preordine", uscita: "2026-12-12" },
   { codice: "BX-56", nome: "String Launcher L White × Violet", linea: "Beyblade X", categoria: "Accessori", prezzo: 25, stato: "preordine", uscita: "2026-12-19" },
 ];
 
@@ -36,15 +36,15 @@ export const riscatti: Prodotto[] = [
 
 export const catalogo: Prodotto[] = [
   { codice: "BX-46", nome: "Stadium Infinity", linea: "Beyblade X", categoria: "Arene", prezzo: 122, stato: "ordinazione" },
-  { codice: "UX-17", nome: "Meteor Dragoon 3-70J", linea: "Beyblade X", categoria: "Trottole", prezzo: 33, stato: "ordinazione" },
-  { codice: "CX-13", nome: "Bahamut Blitz BK1-50I", linea: "Beyblade X", categoria: "Trottole", prezzo: 34, stato: "ordinazione" },
-  { codice: "BX-52", nome: "Luster Dragoon 6-60LC", linea: "Beyblade X", categoria: "Trottole", prezzo: 40, stato: "ordinazione" },
-  { codice: "UX-15", nome: "Shark Scale Deck Set", linea: "Beyblade X", categoria: "Trottole", prezzo: 87, stato: "ordinazione" },
-  { codice: "CX-11", nome: "Emperor Might Deck Set", linea: "Beyblade X", categoria: "Trottole", prezzo: 105, stato: "soldout" },
+  { codice: "UX-17", nome: "Meteor Dragoon 3-70J", linea: "Beyblade X", categoria: "Beyblade", prezzo: 33, stato: "ordinazione" },
+  { codice: "CX-13", nome: "Bahamut Blitz BK1-50I", linea: "Beyblade X", categoria: "Beyblade", prezzo: 34, stato: "ordinazione" },
+  { codice: "BX-52", nome: "Luster Dragoon 6-60LC", linea: "Beyblade X", categoria: "Beyblade", prezzo: 40, stato: "ordinazione" },
+  { codice: "UX-15", nome: "Shark Scale Deck Set", linea: "Beyblade X", categoria: "Beyblade", prezzo: 87, stato: "ordinazione" },
+  { codice: "CX-11", nome: "Emperor Might Deck Set", linea: "Beyblade X", categoria: "Beyblade", prezzo: 105, stato: "soldout" },
   { codice: "BX-25", nome: "Gear Case", linea: "Beyblade X", categoria: "Accessori", prezzo: 39, stato: "ordinazione" },
   { codice: "BX-51", nome: "String Launcher nero / verde", linea: "Beyblade X", categoria: "Accessori", prezzo: 34, stato: "ordinazione" },
   { codice: "BX-10", nome: "Xtreme Stadium", linea: "Beyblade X", categoria: "Arene", prezzo: 58, stato: "ordinazione" },
-  { codice: "UX-01", nome: "Dran Buster 1-60A", linea: "Beyblade X", categoria: "Trottole", prezzo: 29, stato: "ordinazione" },
-  { codice: "BX-01", nome: "Dran Sword 3-60F", linea: "Beyblade X", categoria: "Trottole", prezzo: 28, stato: "soldout" },
+  { codice: "UX-01", nome: "Dran Buster 1-60A", linea: "Beyblade X", categoria: "Beyblade", prezzo: 29, stato: "ordinazione" },
+  { codice: "BX-01", nome: "Dran Sword 3-60F", linea: "Beyblade X", categoria: "Beyblade", prezzo: 28, stato: "soldout" },
   { codice: "BX-11", nome: "Launcher Grip", linea: "Beyblade X", categoria: "Accessori", prezzo: 18, stato: "ordinazione" },
 ];

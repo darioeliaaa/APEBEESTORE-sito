@@ -87,7 +87,7 @@ Serve almeno lo screenshot o la frase. Le recensioni vanno dalla più recente: p
 Il sito è in italiano e in inglese. L'italiano sta agli indirizzi di sempre (`/catalogo`), l'inglese sotto `/en` (`/en/catalogo`).
 - Tutti i testi sono in `src/i18n/testi.ts` (le FAQ in `src/i18n/faq.ts`, Chi siamo in `src/pagine/ChiSiamo.tsx`): per cambiare una frase si cambia lì, in tutte e due le lingue.
 - Le pagine vere stanno in `src/pagine/`; `src/app/(it)` e `src/app/en` dicono solo quale lingua usare.
-- I nomi dei prodotti arrivano dal foglio e restano uguali; le categorie (Trottole, Arene, Accessori...) hanno la traduzione in `testi.ts`.
+- I nomi dei prodotti arrivano dal foglio e restano uguali; le categorie (Beyblade, Arene, Accessori...) hanno la traduzione in `testi.ts`.
 - Gli indirizzi che non esistono mostrano una pagina 404 unica, in italiano e in inglese (`src/app/global-not-found.tsx`).
 
 ## iCloud

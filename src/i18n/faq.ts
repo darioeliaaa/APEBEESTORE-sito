@@ -12,7 +12,7 @@ export const faqIt: GruppoFaq[] = [
       { domanda: "Che cos'è APEBEESTORE?", risposta: "Un negozio online con base a Milano / Como che vende giocattoli, Beyblade X Takara Tomy e giochi di carte collezionabili come Pokémon, Dragon Ball, Yu-Gi-Oh! e One Piece, importati direttamente dal Giappone." },
       { domanda: "I vostri Beyblade X sono originali?", risposta: "Sì. Vendiamo solo Beyblade X originali Takara Tomy, acquistati in Giappone. Su Instagram e sul sito trovi le foto dei prodotti arrivati e i feedback dei clienti." },
       { domanda: "Che differenza c'è tra Beyblade X Takara Tomy e Hasbro?", risposta: "Takara Tomy è il produttore giapponese di Beyblade X. Hasbro distribuisce una versione propria in Europa e negli Stati Uniti, con confezioni, catalogo e alcuni componenti diversi. Noi vendiamo solo la versione giapponese Takara Tomy." },
-      { domanda: "Quali prodotti Beyblade X vendete?", risposta: "Trottole delle serie BX, UX e CX, lanciatori, grip, stadi (come lo Xtreme Stadium) e accessori. Per ora trattiamo solo la linea Beyblade X, non Burst né Metal." },
+      { domanda: "Quali prodotti Beyblade X vendete?", risposta: "Beyblade delle serie BX, UX e CX, launcher, grip, stadi (come lo Xtreme Stadium) e accessori. Per ora trattiamo solo la linea Beyblade X, non Burst né Metal." },
     ],
   },
   {
@@ -70,9 +70,9 @@ export const faqEn: GruppoFaq[] = [
     gruppo: "Products",
     domande: [
       { domanda: "What is APEBEESTORE?", risposta: "An online shop based in Milan / Como that sells toys, Takara Tomy Beyblade X and trading card games like Pokémon, Dragon Ball, Yu-Gi-Oh! and One Piece, imported directly from Japan." },
-      { domanda: "Are your Beyblade X original?", risposta: "Yes. We only sell original Takara Tomy Beyblade X, bought in Japan. On Instagram and on the site you'll find photos of the products we receive and feedback from our customers." },
+      { domanda: "Are your Beyblade X products genuine?", risposta: "Yes. We only sell original Takara Tomy Beyblade X, bought in Japan. On Instagram and on the site you'll find photos of the products we receive and feedback from our customers." },
       { domanda: "What's the difference between Takara Tomy and Hasbro Beyblade X?", risposta: "Takara Tomy is the Japanese maker of Beyblade X. Hasbro sells its own version in Europe and the United States, with different packaging, a different line-up and some different parts. We only sell the Japanese Takara Tomy version." },
-      { domanda: "Which Beyblade X products do you sell?", risposta: "Tops from the BX, UX and CX series, launchers, grips, stadiums (like the Xtreme Stadium) and accessories. For now we only carry the Beyblade X line, not Burst or Metal." },
+      { domanda: "Which Beyblade X products do you sell?", risposta: "BX, UX and CX series Beyblade, launchers, grips, stadiums (like the Xtreme Stadium) and accessories. For now we only carry the Beyblade X line, not Burst or Metal." },
     ],
   },
   {
@@ -92,8 +92,8 @@ export const faqEn: GruppoFaq[] = [
     gruppo: "App rewards",
     domande: [
       { domanda: "What are app rewards?", risposta: "They're prizes you get with a code from the Beyblade X app. New prizes are added regularly: you'll find them on the App rewards page." },
-      { domanda: "How do I get the code?", risposta: "Download the Beyblade X app, which is only on the Japanese App Store. In the app you collect points, also by scanning the QR codes inside the Takara Tomy Beyblades we sell. With the points you enter draws to win exclusive Beyblades. The code is 12 letters and numbers, like AB12-CD34-EF56." },
-      { domanda: "How does redeeming work?", risposta: "Pick the prize, add it to your cart and enter your app code when you order: the code unlocks the prize, which costs €35. The site checks the code and then we confirm it with you on WhatsApp before sending you the prize." },
+      { domanda: "How do I get the code?", risposta: "Download the Beyblade X app, which is only on the Japanese App Store. In the app you collect points, also by scanning the QR codes inside the Takara Tomy Beyblade we sell. With the points you enter draws to win exclusive Beyblade. The code is 12 letters and numbers, like AB12-CD34-EF56." },
+      { domanda: "How does redeeming work?", risposta: "Choose your prize, add it to your cart and enter your app code at checkout. With the code, the prize is yours for €35. The site checks the code and then we confirm it with you on WhatsApp before sending you the prize." },
       { domanda: "Can I order a reward together with other products?", risposta: "No. Each reward is an order of its own: one prize at a time, with no other products, pre-orders or prizes." },
     ],
   },
@@ -110,7 +110,7 @@ export const faqEn: GruppoFaq[] = [
     gruppo: "Shipping and delivery",
     domande: [
       { domanda: "How much is shipping?", risposta: "Italy €8, Europe €15, rest of the world €50." },
-      { domanda: "Do you deliver by hand?", risposta: "Yes, we deliver by hand in Milan, Como and Varese. We agree on the meeting point on WhatsApp." },
+      { domanda: "Do you offer hand delivery?", risposta: "Yes, we deliver by hand in Milan, Como and Varese. We agree on the meeting point on WhatsApp." },
       { domanda: "Do you ship abroad?", risposta: "Yes, anywhere in Europe for €15 and to the rest of the world for €50." },
       { domanda: "Where is APEBEESTORE based?", risposta: "We're in Milan / Como. We don't have a physical shop: we sell online, deliver by hand in Milan, Como and Varese and bring our products to some fairs." },
     ],

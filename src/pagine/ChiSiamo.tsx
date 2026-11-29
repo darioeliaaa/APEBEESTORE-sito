@@ -147,7 +147,7 @@ function TestoEn() {
 
         <h2>How we work</h2>
         <p>
-          Every product is bought in Japan and shipped to Italy by us. You order what you want and we bring it in just for
+          Every product is bought in Japan and shipped to Italy by us. You order what you want and we import it just for
           you, in about 3–4 weeks. For new releases we open pre-orders
           before launch, so you can secure a piece from the first batch.
         </p>
@@ -194,7 +194,7 @@ const contatti = {
   },
   en: {
     titolo: "Contact",
-    testo: "Got a question before ordering? Message us on WhatsApp, we reply there.",
+    testo: "Got a question before ordering? Message us on WhatsApp and we'll get back to you there.",
     whatsapp: "Message us on WhatsApp",
     messaggio: "Hi, I have a question about ",
     numero: "WhatsApp number",

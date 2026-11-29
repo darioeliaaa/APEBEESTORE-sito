@@ -6,7 +6,7 @@ import { Galleria } from "@/components/Galleria";
 import { ProductCard } from "@/components/ProductCard";
 import type { Prodotto } from "@/data/demo";
 import { nomeCategoria, percorso, testi, type Lingua } from "@/i18n/testi";
-import { euro, giorno } from "@/lib/format";
+import { dataCompleta, euro, giorno } from "@/lib/format";
 import { classiStato, linkProdotto, perCard, slugCodice } from "@/lib/prodotto";
 import { leggiCatalogo, slugLinea } from "@/lib/sheet";
 import { SITO, metaPagina } from "./meta";
@@ -185,6 +185,12 @@ export async function ProdottoPagina({ lang, slug }: { lang: Lingua; slug: strin
                   <dt>{t.prodotto.stato}</dt>
                   <dd>{t.stati[p.stato]}</dd>
                 </div>
+                {p.rilascio && (
+                  <div>
+                    <dt>{t.prodotto.uscitaGiappone}</dt>
+                    <dd>{dataCompleta(p.rilascio)}</dd>
+                  </div>
+                )}
               </dl>
             </div>
           </div>
