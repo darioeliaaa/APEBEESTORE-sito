@@ -84,7 +84,7 @@ Serve almeno lo screenshot o la frase. Le recensioni vanno dalla più recente: p
 - La sitemap prende prodotti e linee dal foglio, quindi si aggiorna da sola.
 
 ## Lingue
-Il sito è in italiano e in inglese. L'italiano sta agli indirizzi di sempre (`/catalogo`), l'inglese sotto `/en` (`/en/catalogo`).
+Il sito è in italiano e in inglese. L'italiano sta agli indirizzi di sempre (`/catalogo`), l'inglese sotto `/en` con gli indirizzi in inglese (`/en/catalogue`). I nomi inglesi delle pagine sono in `src/i18n/indirizzi.ts`; i vecchi indirizzi (`/en/catalogo`) portano da soli a quelli nuovi.
 - Tutti i testi sono in `src/i18n/testi.ts` (le FAQ in `src/i18n/faq.ts`, Chi siamo in `src/pagine/ChiSiamo.tsx`): per cambiare una frase si cambia lì, in tutte e due le lingue.
 - Le pagine vere stanno in `src/pagine/`; `src/app/(it)` e `src/app/en` dicono solo quale lingua usare.
 - I nomi dei prodotti arrivano dal foglio e restano uguali; le categorie (Beyblade, Arene, Accessori...) hanno la traduzione in `testi.ts`.

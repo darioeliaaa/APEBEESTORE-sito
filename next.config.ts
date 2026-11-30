@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { pagineInglesi } from "./src/i18n/indirizzi";
 
 const sviluppo = process.env.NODE_ENV === "development";
 
@@ -45,7 +46,14 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: sicurezza }];
   },
   async redirects() {
-    return [{ source: "/come-ordinare", destination: "/faq#come-ordinare", permanent: true }];
+    return [
+      { source: "/come-ordinare", destination: "/faq#come-ordinare", permanent: true },
+      // le pagine inglesi avevano gli indirizzi in italiano (/en/catalogo): ora portano a quelli in inglese (/en/catalogue)
+      ...Object.entries(pagineInglesi).flatMap(([it, en]) => [
+        { source: `/en/${it}`, destination: `/en/${en}`, permanent: true },
+        { source: `/en/${it}/:resto*`, destination: `/en/${en}/:resto*`, permanent: true },
+      ]),
+    ];
   },
 };
 

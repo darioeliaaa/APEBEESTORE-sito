@@ -1,21 +1,9 @@
 // Tutti i testi del sito in italiano e in inglese.
-// L'italiano sta agli indirizzi di sempre (/catalogo), l'inglese sotto /en (/en/catalogo).
+// Gli indirizzi delle pagine nelle due lingue sono in indirizzi.ts.
 
 export type Lingua = "it" | "en";
 
-// "/catalogo" in italiano resta così, in inglese diventa "/en/catalogo"
-export function percorso(lang: Lingua, p: string) {
-  if (lang === "it") return p;
-  return p === "/" ? "/en" : `/en${p}`;
-}
-
-// la stessa pagina nell'altra lingua: "/en/faq" -> "/faq" e viceversa
-export function inLingua(pathname: string, lang: Lingua) {
-  // dalla pagina 404 si va alla home della lingua scelta
-  if (pathname.endsWith("/_not-found")) return percorso(lang, "/");
-  const base = pathname === "/en" ? "/" : pathname.startsWith("/en/") ? pathname.slice(3) : pathname;
-  return percorso(lang, base);
-}
+export { inLingua, percorso } from "./indirizzi";
 
 const quantiIt = (n: number) => `${n} ${n === 1 ? "prodotto" : "prodotti"}`;
 const quantiEn = (n: number) => `${n} ${n === 1 ? "product" : "products"}`;

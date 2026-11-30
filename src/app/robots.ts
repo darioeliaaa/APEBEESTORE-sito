@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { percorso } from "@/i18n/testi";
 import { SITO, pubblico } from "@/pagine/meta";
 
 // robots.txt: cosa possono leggere Google e gli altri motori di ricerca.
@@ -9,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/controllo", "/ordine", "/en/ordine", "/riepilogo", "/en/riepilogo"],
+      disallow: ["/api/", "/controllo", "/ordine", percorso("en", "/ordine"), "/riepilogo", percorso("en", "/riepilogo")],
     },
     sitemap: `${SITO}/sitemap.xml`,
   };
