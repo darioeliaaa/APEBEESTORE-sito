@@ -390,7 +390,7 @@ function PrivacyIt() {
               <strong>Messaggi</strong>: quello che ci scrivi su WhatsApp o via email.
             </li>
             <li>
-              <strong>Recensioni</strong>: se ne lasci una sul sito, il nome, la città, il prodotto e il testo che scrivi.
+              <strong>Recensioni</strong>: se ne lasci una sul sito, il nome, la città, il prodotto, il testo che scrivi e la foto, se la carichi.
             </li>
             <li>
               <strong>Dati tecnici</strong>: l&apos;indirizzo IP e le informazioni che il browser invia quando apri il sito,
@@ -424,7 +424,7 @@ function PrivacyIt() {
           <h2>4. Chi li vede</h2>
           <ul>
             <li>noi, per gestire gli ordini;</li>
-            <li>Google, dove salviamo gli ordini (Google Sheets) e da cui partono le email di riepilogo (Gmail);</li>
+            <li>Google, dove salviamo gli ordini (Google Sheets) e le foto delle recensioni (Google Drive) e da cui partono le email di riepilogo (Gmail);</li>
             <li>Vercel, la società che ospita il sito;</li>
             <li>
               Cloudflare, che controlla che ordini e recensioni li mandi una persona e non un programma (riceve dati tecnici
@@ -513,7 +513,7 @@ function PrivacyEn() {
               <strong>Messages</strong>: what you write to us on WhatsApp or by email.
             </li>
             <li>
-              <strong>Reviews</strong>: if you leave one on the site, your name, city, product and the text you write.
+              <strong>Reviews</strong>: if you leave one on the site, your name, city, product, the text you write and the photo, if you upload one.
             </li>
             <li>
               <strong>Technical data</strong>: your IP address and the information your browser sends when you open the
@@ -544,7 +544,7 @@ function PrivacyEn() {
           <h2>4. Who sees it</h2>
           <ul>
             <li>us, to handle orders;</li>
-            <li>Google, where we store orders (Google Sheets) and from which summary emails are sent (Gmail);</li>
+            <li>Google, where we store orders (Google Sheets) and review photos (Google Drive) and from which summary emails are sent (Gmail);</li>
             <li>Vercel, the company that hosts the site;</li>
             <li>
               Cloudflare, which checks that orders and reviews are sent by a person and not a program (it receives technical

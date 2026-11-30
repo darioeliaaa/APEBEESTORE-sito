@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { chiamaScript, scriptPronto } from "@/lib/ordini";
 import { nonRobot } from "@/lib/robot";
+import { FOTO_MAX_DATI } from "@/lib/fotoRecensione";
 
 // Riceve la recensione dal modulo della pagina Recensioni e la passa allo script di Nicholas,
 // che la scrive nella scheda RECENSIONI con Attivo spento: sul sito compare solo dopo l'approvazione.
@@ -12,6 +13,7 @@ const messaggi = {
     frase: "Scrivi la recensione (almeno qualche parola).",
     consenso: "Serve la spunta per pubblicare la recensione.",
     voto: "Scegli da 1 a 5 stelle.",
+    foto: "La foto non è valida: prova con un'altra.",
     troppe: "Hai già mandato una recensione: riprova più tardi.",
     robot: "Il controllo anti-robot non è andato: ricarica la pagina e riprova.",
     nonAttivo: "Le recensioni dal sito non sono ancora attive.",
@@ -23,6 +25,7 @@ const messaggi = {
     frase: "Please write your review (at least a few words).",
     consenso: "Please tick the box to publish your review.",
     voto: "Please choose from 1 to 5 stars.",
+    foto: "The photo isn't valid: try another one.",
     troppe: "You've already sent a review: try again later.",
     robot: "The anti-bot check didn't pass: reload the page and try again.",
     nonAttivo: "Reviews from the site are not active yet.",
@@ -45,13 +48,26 @@ function troppe(ip: string) {
 const testo = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
 const errore = (msg: string, stato = 400) => NextResponse.json({ errore: msg }, { status: stato });
 
+// la foto arriva già rimpicciolita dal browser, come JPG in base64: controllo che lo sia davvero
+// (inizia con i byte FF D8 FF) prima di mandarla allo script. undefined = niente foto, null = foto non valida
+function fotoValida(v: unknown): string | null | undefined {
+  if (v === undefined || v === "") return undefined;
+  if (typeof v !== "string" || v.length > FOTO_MAX_DATI) return null;
+  const base64 = v.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/)?.[1];
+  if (!base64) return null;
+  const byte = Buffer.from(base64, "base64");
+  if (byte.length < 100 || byte[0] !== 0xff || byte[1] !== 0xd8 || byte[2] !== 0xff) return null;
+  return base64;
+}
+
 export async function POST(req: Request) {
   // solo JSON: così un altro sito non può far partire ordini o recensioni dal browser di chi lo visita
   if (!(req.headers.get("content-type") ?? "").includes("application/json")) return errore(messaggi.it.illeggibile, 415);
   const grezzo = await req.text();
   let o: Record<string, unknown>;
   try {
-    if (grezzo.length > 5000) throw new Error();
+    // il testo sta in pochi KB, il resto è la foto
+    if (grezzo.length > FOTO_MAX_DATI + 5000) throw new Error();
     o = JSON.parse(grezzo);
   } catch {
     return errore(messaggi.it.illeggibile);
@@ -67,6 +83,8 @@ export async function POST(req: Request) {
   const voto = Number(o.voto);
   if (!Number.isInteger(voto) || voto < 1 || voto > 5) return errore(m.voto);
   if (o.consenso !== true) return errore(m.consenso);
+  const foto = fotoValida(o.foto);
+  if (foto === null) return errore(m.foto);
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "sconosciuto";
   if (!(await nonRobot(o.robot, ip))) return errore(m.robot, 403);
@@ -76,7 +94,7 @@ export async function POST(req: Request) {
   try {
     const r = await chiamaScript({
       azione: "recensione",
-      recensione: { nome, frase, voto, citta: testo(o.citta, 60), prodotto: testo(o.prodotto, 60), consenso: true },
+      recensione: { nome, frase, voto, citta: testo(o.citta, 60), prodotto: testo(o.prodotto, 60), consenso: true, ...(foto ? { foto } : {}) },
     });
     if (!r.success) return errore(r.error ?? m.nonRisponde);
     return NextResponse.json({ ok: true });

@@ -41,6 +41,8 @@ Le recensioni della pagina Recensioni si prendono dalla scheda **RECENSIONI** de
 |---|---|---|---|---|---|---|
 | link della foto della chat (`https://`, anche Google Drive) | il messaggio del cliente, parola per parola | sul sito si vede solo nome e iniziale del cognome | facoltativa | facoltativo, il codice (es. `BX-46`): diventa il link al prodotto | facoltativa | facoltativo: senza spunta non si vede |
 
+Le recensioni lasciate dal sito arrivano da sole in una riga nuova con Attivo spento. Se il cliente carica una foto, il sito la rimpicciolisce, lo script la salva su Google Drive nella cartella "Foto recensioni sito" e mette il link nella colonna Screenshot.
+
 Serve almeno lo screenshot o la frase. Le recensioni vanno dalla più recente: per data se c'è, altrimenti le righe più in basso vengono prima. Se la scheda non c'è, la pagina mostra solo il link a Instagram. Gli errori (link sbagliati, date scritte male) si vedono nella pagina `/controllo`.
 
 ## Pagina prodotto

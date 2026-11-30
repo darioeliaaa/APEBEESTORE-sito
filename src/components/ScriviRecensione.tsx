@@ -1,15 +1,17 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Star, X } from "lucide-react";
+import { ImagePlus, Star, X } from "lucide-react";
 import { useLingua } from "@/i18n/LinguaProvider";
 import { ControlloRobot, type Robot } from "./ControlloRobot";
+import { preparaFoto } from "@/lib/fotoRecensione";
 
 // Modulo "Lascia una recensione": la recensione va allo script di Nicholas, che la scrive nella scheda
 // RECENSIONI del foglio con Attivo spento. Sul sito compare solo quando lui mette la spunta.
+// La foto (facoltativa) lo script la salva su Google Drive e mette il link nella colonna Screenshot.
 
-type Dati = { voto: number; nome: string; citta: string; prodotto: string; frase: string; consenso: boolean };
-const vuoti: Dati = { voto: 0, nome: "", citta: "", prodotto: "", frase: "", consenso: false };
+type Dati = { voto: number; nome: string; citta: string; prodotto: string; frase: string; foto: string; consenso: boolean };
+const vuoti: Dati = { voto: 0, nome: "", citta: "", prodotto: "", frase: "", foto: "", consenso: false };
 
 export function ScriviRecensione() {
   const { lang, t } = useLingua();
@@ -21,19 +23,41 @@ export function ScriviRecensione() {
   const [fatto, setFatto] = useState(false);
   const [aperto, setAperto] = useState(false); // il modulo si apre con il tasto "Scrivi la recensione"
   const [sopra, setSopra] = useState(0); // stella sotto il mouse, per far vedere il voto prima del clic
+  const [caricaFoto, setCaricaFoto] = useState(false); // la foto si sta rimpicciolendo
   const trappola = useRef<HTMLInputElement>(null);
   const robot = useRef<Robot>(null);
   const modulo = useRef<HTMLFormElement>(null);
   const grazie = useRef<HTMLDivElement>(null);
   const tastoApri = useRef<HTMLButtonElement>(null);
+  const sceltaFoto = useRef<HTMLInputElement>(null);
 
   const imposta = <K extends keyof Dati>(k: K, v: Dati[K]) => {
     setD((x) => ({ ...x, [k]: v }));
     setErrori((e) => ({ ...e, [k]: undefined }));
   };
 
+  async function scegliFoto(file: File | undefined) {
+    if (!file) return;
+    setCaricaFoto(true);
+    setErrori((e) => ({ ...e, foto: undefined }));
+    try {
+      imposta("foto", await preparaFoto(file));
+    } catch (e) {
+      setErrori((x) => ({ ...x, foto: (e as Error).message === "grande" ? s.fotoGrande : s.fotoFormato }));
+    } finally {
+      setCaricaFoto(false);
+      // così si può scegliere di nuovo la stessa foto
+      if (sceltaFoto.current) sceltaFoto.current.value = "";
+    }
+  }
+
+  function togliFoto() {
+    imposta("foto", "");
+    setTimeout(() => sceltaFoto.current?.focus(), 0);
+  }
+
   async function manda() {
-    if (invio) return;
+    if (invio || caricaFoto) return;
     setErrore("");
     const e: Partial<Record<keyof Dati, string>> = {};
     if (!d.voto) e.voto = s.erroreVoto;
@@ -145,6 +169,36 @@ export function ScriviRecensione() {
             <textarea name="frase" rows={4} maxLength={600} value={d.frase} onChange={(e) => imposta("frase", e.target.value)} required aria-invalid={!!errori.frase} />
             {errori.frase && <em>{errori.frase}</em>}
           </label>
+          <div className={`campo${errori.foto ? " campo--errore" : ""}`}>
+            <span id="foto-recensione">{s.foto}</span>
+            {d.foto ? (
+              <div className="scrivi-foto">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={d.foto} alt={s.fotoAnteprima} />
+                <button type="button" className="link" onClick={togliFoto}>
+                  {s.fotoTogli}
+                </button>
+              </div>
+            ) : (
+              <label className={`btn btn--ghost btn--sm scrivi-foto-tasto${caricaFoto ? " scrivi-foto-tasto--attesa" : ""}`}>
+                <ImagePlus size={18} strokeWidth={2} aria-hidden="true" />
+                {caricaFoto ? s.fotoCarica : s.fotoScegli}
+                <input
+                  ref={sceltaFoto}
+                  className="sr-only"
+                  type="file"
+                  name="foto"
+                  accept="image/*"
+                  disabled={caricaFoto}
+                  aria-describedby="foto-recensione-nota"
+                  aria-invalid={!!errori.foto}
+                  onChange={(e) => scegliFoto(e.target.files?.[0])}
+                />
+              </label>
+            )}
+            <small id="foto-recensione-nota" className="scrivi-foto-nota">{s.fotoNota}</small>
+            {errori.foto && <em role="alert">{errori.foto}</em>}
+          </div>
           <label className={`spunta${errori.consenso ? " campo--errore" : ""}`}>
             <input type="checkbox" name="consenso" checked={d.consenso} onChange={(e) => imposta("consenso", e.target.checked)} />
             <span>{s.consenso}</span>
@@ -158,7 +212,7 @@ export function ScriviRecensione() {
               {errore}
             </p>
           )}
-          <button className="btn btn--primary" type="submit" disabled={invio} aria-busy={invio}>
+          <button className="btn btn--primary" type="submit" disabled={invio || caricaFoto} aria-busy={invio}>
             {invio ? s.invio : s.invia}
           </button>
         </form>
