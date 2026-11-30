@@ -41,6 +41,8 @@ export function percorso(lang: Lingua, p: string) {
 export function inLingua(pathname: string, lang: Lingua) {
   // dalla pagina 404 si va alla home della lingua scelta
   if (pathname.endsWith("/_not-found")) return percorso(lang, "/");
+  // nella home generata in anticipo Next dà "/index" al posto di "/": il tasto EN portava a "/en/index", che non esiste
+  pathname = pathname.replace(/(^|^\/en)\/index$/, "$1") || "/";
   const base = pathname === "/en" ? "/" : pathname.startsWith("/en/") ? traduci(pathname.slice(3), pagineItaliane) : pathname;
   return percorso(lang, base);
 }
