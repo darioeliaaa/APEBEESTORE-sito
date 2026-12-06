@@ -472,6 +472,7 @@ const en: Testi = {
     { titolo: "Receive", testo: "Delivered to your door in 3–4 weeks, or by hand in Milan, Como and Varese." },
   ],
   stati: { ordinazione: "Special order", preordine: "Pre-order", riscatto: "App reward", soldout: "Sold out" },
+  // le categorie come le scrive Nicholas nel foglio (maiuscole o minuscole non contano)
   categorie: {
     Arene: "Stadiums",
     Accessori: "Accessories",
@@ -480,6 +481,15 @@ const en: Testi = {
     Carte: "Cards",
     Figure: "Figures",
     Lanciatori: "Launchers",
+    "Edizione Limitata": "Limited Edition",
+    "Edizioni Limitate": "Limited Editions",
+    "Beyblade Limitati": "Limited Edition Beyblade",
+    "Beyblade Classici": "Classic Beyblade",
+    Classici: "Classics",
+    Ricambi: "Spare parts",
+    Novità: "New arrivals",
+    Set: "Sets",
+    "Set Completi": "Complete sets",
   },
   errore: {
     label: "Error",
@@ -735,4 +745,7 @@ const en: Testi = {
 export const testi: Record<Lingua, Testi> = { it, en };
 
 // nome della categoria nella lingua giusta (se non c'è una traduzione resta com'è nel foglio)
-export const nomeCategoria = (lang: Lingua, categoria: string) => testi[lang].categorie[categoria] ?? categoria;
+const categorieMinuscole = Object.fromEntries(
+  (Object.keys(testi) as Lingua[]).map((l) => [l, Object.fromEntries(Object.entries(testi[l].categorie).map(([k, v]) => [k.toLowerCase(), v]))]),
+) as Record<Lingua, Record<string, string>>;
+export const nomeCategoria = (lang: Lingua, categoria: string) => categorieMinuscole[lang][categoria.trim().toLowerCase()] ?? categoria;
