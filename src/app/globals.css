@@ -227,8 +227,9 @@ section.block--top .wrap { padding-top: 16px; }
 .linee { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
 .linea-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 16px 12px; padding: 16px; background: var(--surface-raised); border-radius: var(--radius-sm); text-decoration: none; transition: box-shadow .12s ease, transform .12s ease; }
 .linea-card:hover { box-shadow: var(--shadow-hard); transform: translate(-2px, -2px); }
-.linea-foto { grid-column: 1 / -1; aspect-ratio: 4 / 3; background: #fff; clip-path: polygon(0 0, calc(100% - var(--cut-md)) 0, 100% var(--cut-md), 100% 100%, 0 100%); display: grid; place-items: center; overflow: hidden; }
-.linea-foto img { width: 100%; height: 100%; object-fit: contain; padding: 8%; }
+.linea-foto { position: relative; grid-column: 1 / -1; aspect-ratio: 4 / 3; background: #fff; clip-path: polygon(0 0, calc(100% - var(--cut-md)) 0, 100% var(--cut-md), 100% 100%, 0 100%); display: grid; place-items: center; overflow: hidden; }
+/* la foto sta tutta dentro il riquadro, rimpicciolita se serve (prima usciva e veniva tagliata) */
+.linea-foto img { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; max-width: none; object-fit: contain; padding: 8%; }
 .linea-foto--vuota { background: var(--honey); }
 .linea-foto--vuota span { font: 900 clamp(26px, 3vw, 36px)/1 var(--font-display); text-transform: uppercase; color: var(--on-honey); text-align: center; padding: 0 12px; }
 .linea-testo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
