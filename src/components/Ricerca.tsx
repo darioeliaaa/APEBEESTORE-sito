@@ -3,46 +3,17 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
-import type { Prodotto } from "@/data/demo";
 import { useLingua } from "@/i18n/LinguaProvider";
 import Link from "next/link";
 import { euro, giorno } from "@/lib/format";
 import { classiStato as classi, linkProdotto } from "@/lib/prodotto";
+import { trova } from "@/lib/cerca";
 import { linkWhatsApp } from "@/lib/whatsapp";
 import { useCart } from "./CartProvider";
 
 // Ricerca: la lente in alto apre un pannello, i risultati compaiono mentre scrivi.
 // Cerca in tutto il foglio (catalogo, preordini, premi dei riscatti) per nome, codice, linea e categoria.
 // I sold out stanno in fondo.
-
-// minuscole, senza accenti e senza trattini: "Pokémon BX-56" -> "pokemon bx 56"
-function pulito(s: string) {
-  return s
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
-function trova(catalogo: Prodotto[], domanda: string) {
-  const parole = pulito(domanda).split(" ").filter(Boolean);
-  if (!parole.length) return [];
-  const tutta = parole.join("");
-  const risultati: { p: Prodotto; punti: number; i: number }[] = [];
-  catalogo.forEach((p, i) => {
-    // chi cerca "trottole" trova i Beyblade (la parola sul sito non c'è più)
-    const testo = pulito(`${p.codice} ${p.nome} ${p.linea} ${p.categoria}${p.categoria === "Beyblade" ? " trottola trottole" : ""}`);
-    const attaccato = testo.replace(/ /g, "");
-    // ogni parola deve esserci; "bx56" trova anche "BX-56"
-    if (!parole.every((w) => testo.includes(w) || attaccato.includes(w))) return;
-    const codice = pulito(p.codice).replace(/ /g, "");
-    let punti = codice === tutta ? 0 : codice.startsWith(tutta) ? 1 : pulito(p.nome).startsWith(parole[0]) ? 2 : 3;
-    if (p.stato === "soldout") punti += 10;
-    risultati.push({ p, punti, i });
-  });
-  return risultati.sort((a, b) => a.punti - b.punti || a.i - b.i);
-}
 
 export function Ricerca({ onApri }: { onApri: () => void }) {
   const { catalogo, add } = useCart();

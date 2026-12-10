@@ -5,6 +5,7 @@ import { ImagePlus, Star, X } from "lucide-react";
 import { useLingua } from "@/i18n/LinguaProvider";
 import { ControlloRobot, type Robot } from "./ControlloRobot";
 import { preparaFoto } from "@/lib/fotoRecensione";
+import { SceltaProdotto } from "./SceltaProdotto";
 
 // Modulo "Lascia una recensione": la recensione va allo script di Nicholas, che la scrive nella scheda
 // RECENSIONI del foglio con Attivo spento. Sul sito compare solo quando lui mette la spunta.
@@ -24,6 +25,7 @@ export function ScriviRecensione() {
   const [aperto, setAperto] = useState(false); // il modulo si apre con il tasto "Scrivi la recensione"
   const [sopra, setSopra] = useState(0); // stella sotto il mouse, per far vedere il voto prima del clic
   const [caricaFoto, setCaricaFoto] = useState(false); // la foto si sta rimpicciolendo
+  const [cercaProdotto, setCercaProdotto] = useState(""); // quello che si scrive nella barra del prodotto
   const trappola = useRef<HTMLInputElement>(null);
   const robot = useRef<Robot>(null);
   const modulo = useRef<HTMLFormElement>(null);
@@ -63,6 +65,8 @@ export function ScriviRecensione() {
     if (!d.voto) e.voto = s.erroreVoto;
     if (!d.nome.trim()) e.nome = t.ordine.errori.obbligatorio;
     if (d.frase.trim().length < 3) e.frase = t.ordine.errori.obbligatorio;
+    // il prodotto si sceglie dalla lista: scritto e non scelto non vale
+    if (cercaProdotto.trim() && !d.prodotto) e.prodotto = s.prodottoScegli;
     if (!d.consenso) e.consenso = t.ordine.errori.accetto;
     setErrori(e);
     if (Object.keys(e).length) {
@@ -160,10 +164,13 @@ export function ScriviRecensione() {
               <input name="citta" value={d.citta} onChange={(e) => imposta("citta", e.target.value)} autoComplete="address-level2" maxLength={60} />
             </label>
           </div>
-          <label className="campo">
-            <span>{s.prodotto}</span>
-            <input name="prodotto" value={d.prodotto} onChange={(e) => imposta("prodotto", e.target.value)} placeholder={s.prodottoEsempio} maxLength={60} />
-          </label>
+          <SceltaProdotto
+            codice={d.prodotto}
+            testo={cercaProdotto}
+            onCodice={(c) => imposta("prodotto", c)}
+            onTesto={(x) => (setCercaProdotto(x), setErrori((e) => ({ ...e, prodotto: undefined })))}
+            errore={errori.prodotto}
+          />
           <label className={`campo${errori.frase ? " campo--errore" : ""}`}>
             <span>{s.frase}</span>
             <textarea name="frase" rows={4} maxLength={600} value={d.frase} onChange={(e) => imposta("frase", e.target.value)} required aria-invalid={!!errori.frase} />

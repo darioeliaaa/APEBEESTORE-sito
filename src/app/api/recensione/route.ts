@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { chiamaScript, scriptPronto } from "@/lib/ordini";
 import { nonRobot } from "@/lib/robot";
 import { FOTO_MAX_DATI } from "@/lib/fotoRecensione";
+import { slugCodice } from "@/lib/prodotto";
+import { leggiCatalogo } from "@/lib/sheet";
 
 // Riceve la recensione dal modulo della pagina Recensioni e la passa allo script di Nicholas,
 // che la scrive nella scheda RECENSIONI con Attivo spento: sul sito compare solo dopo l'approvazione.
@@ -14,6 +16,7 @@ const messaggi = {
     consenso: "Serve la spunta per pubblicare la recensione.",
     voto: "Scegli da 1 a 5 stelle.",
     foto: "La foto non è valida: prova con un'altra.",
+    prodotto: "Il prodotto scelto non è nel catalogo: scegline un altro dalla lista.",
     troppe: "Hai già mandato una recensione: riprova più tardi.",
     robot: "Il controllo anti-robot non è andato: ricarica la pagina e riprova.",
     nonAttivo: "Le recensioni dal sito non sono ancora attive.",
@@ -26,6 +29,7 @@ const messaggi = {
     consenso: "Please tick the box to publish your review.",
     voto: "Please choose from 1 to 5 stars.",
     foto: "The photo isn't valid: try another one.",
+    prodotto: "The product you picked isn't in the catalogue: pick another one from the list.",
     troppe: "You've already sent a review: try again later.",
     robot: "The anti-bot check didn't pass: reload the page and try again.",
     nonAttivo: "Reviews from the site are not active yet.",
@@ -86,6 +90,17 @@ export async function POST(req: Request) {
   const foto = fotoValida(o.foto);
   if (foto === null) return errore(m.foto);
 
+  // il prodotto (facoltativo) deve essere nel catalogo: al foglio arriva il suo codice, che diventa il link alla pagina
+  let prodotto = "";
+  const scelto = testo(o.prodotto, 60);
+  if (scelto) {
+    const catalogo = await leggiCatalogo().catch(() => null);
+    if (!catalogo) return errore(m.nonRisponde, 503);
+    const p = catalogo.prodotti.find((x) => slugCodice(x.codice) === slugCodice(scelto));
+    if (!p) return errore(m.prodotto);
+    prodotto = p.codice;
+  }
+
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "sconosciuto";
   if (!(await nonRobot(o.robot, ip))) return errore(m.robot, 403);
   if (troppe(ip)) return errore(m.troppe, 429);
@@ -94,7 +109,7 @@ export async function POST(req: Request) {
   try {
     const r = await chiamaScript({
       azione: "recensione",
-      recensione: { nome, frase, voto, citta: testo(o.citta, 60), prodotto: testo(o.prodotto, 60), consenso: true, ...(foto ? { foto } : {}) },
+      recensione: { nome, frase, voto, citta: testo(o.citta, 60), prodotto, consenso: true, ...(foto ? { foto } : {}) },
     });
     if (!r.success) return errore(r.error ?? m.nonRisponde);
     return NextResponse.json({ ok: true });

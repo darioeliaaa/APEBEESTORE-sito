@@ -24,6 +24,9 @@ export function Hero({ lang, foto }: { lang: Lingua; foto: FotoBanner[] }) {
             <Link className="btn btn--ghost" href={percorso(lang, "/preordini")}>
               {t.preordini}
             </Link>
+            <Link className="btn btn--ghost" href={percorso(lang, "/riscatti")}>
+              {t.riscatta}
+            </Link>
           </div>
         </div>
         {/* le foto del banner arrivano dalla scheda BANNER del foglio; se non ce ne sono resta l'ape */}
